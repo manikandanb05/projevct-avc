@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - ATS Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">B</span>
+                    <div class="logo-content">
+                        <span class="logo-title">ATS Resume Analyzer</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="profile.html" class="nav-item active">
+                    <span class="nav-icon">👤</span>
+                    <span>Profile</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="nav-icon">💼</span>
+                    <span>Jobs</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content profile-page">
+            <header class="content-header">
+                <nav class="tab-nav">
+                    <a href="#" class="tab-link active">Dashboard</a>
+                    <a href="profile.html" class="tab-link">Profile</a>
+                    <a href="#" class="tab-link">Jobs</a>
+                </nav>
+                <div class="header-actions">
+                    <img src="https://ui-avatars.com/api/?name=John+Doe&background=00D084&color=fff" alt="User"
+                        class="user-avatar-small">
+                </div>
+            </header>
+
+            <div class="content-body">
+                <!-- Profile Settings Sidebar -->
+                <div class="profile-layout">
+                    <aside class="profile-sidebar">
+                        <a href="#personal" class="profile-nav-item active">
+                            <span class="nav-icon">👤</span>
+                            <span>Personal Info</span>
+                        </a>
+                        <a href="#email" class="profile-nav-item">
+                            <span class="nav-icon">✉️</span>
+                            <span>Email Preferences</span>
+                        </a>
+                        <a href="#security" class="profile-nav-item">
+                            <span class="nav-icon">🔒</span>
+                            <span>Security Settings</span>
+                        </a>
+                        <a href="#" class="profile-nav-item logout">
+                            <span class="nav-icon">🚪</span>
+                            <span>Logout</span>
+                        </a>
+                    </aside>
+
+                    <!-- Profile Content -->
+                    <div class="profile-content">
+                        <!-- Profile Header -->
+                        <div class="profile-header-card">
+                            <div class="profile-avatar-section">
+                                <img src="https://ui-avatars.com/api/?name=John+Doe&background=00D084&color=fff&size=100"
+                                    alt="John Doe" class="profile-avatar">
+                                <span class="avatar-badge">✓</span>
+                            </div>
+                            <div class="profile-header-info">
+                                <h2>John Doe</h2>
+                                <p class="profile-subtitle">Senior Software Engineer</p>
+                                <div class="profile-completion">
+                                    <span class="completion-label">Profile Completion</span>
+                                    <div class="completion-bar">
+                                        <div class="completion-fill" style="width: 85%"></div>
+                                    </div>
+                                    <span class="completion-value">85%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Personal Information -->
+                        <section id="personal" class="profile-section">
+                            <div class="section-header">
+                                <h3>Personal Information</h3>
+                                <button class="btn-edit">Edit</button>
+                            </div>
+
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <label>Full Name</label>
+                                    <div class="info-value">John Doe</div>
+                                </div>
+                                <div class="info-item">
+                                    <label>Email Address</label>
+                                    <div class="info-value">john.doe@example.com</div>
+                                </div>
+                                <div class="info-item">
+                                    <label>Phone Number</label>
+                                    <div class="info-value">+1 (555) 000-0000</div>
+                                </div>
+                                <div class="info-item">
+                                    <label>Location</label>
+                                    <div class="info-value">San Francisco, CA</div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Email Notifications -->
+                        <section id="email" class="profile-section">
+                            <h3>Email Notifications</h3>
+
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <div class="notification-title">Job Match Alerts</div>
+                                    <div class="notification-desc">Get notified when new jobs match your resume profile
+                                    </div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <div class="notification-title">Resume Score Updates</div>
+                                    <div class="notification-desc">Weekly updates on your profile visibility and ranking
+                                    </div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <div class="notification-title">Marketing & Tips</div>
+                                    <div class="notification-desc">Receive tips on how to improve your resume for ATS
+                                    </div>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </section>
+
+                        <!-- Security Settings -->
+                        <section id="security" class="profile-section">
+                            <h3>Security Settings</h3>
+
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <span class="security-icon success">✓</span>
+                                    <div>
+                                        <div class="security-title">Two-Factor Authentication</div>
+                                        <div class="security-desc">Active - Using Google Authenticator</div>
+                                    </div>
+                                </div>
+                                <button class="btn-manage">Manage</button>
+                            </div>
+
+                            <div class="password-change">
+                                <h4>Change Password</h4>
+                                <form id="passwordForm">
+                                    <div class="form-group">
+                                        <label>Current Password</label>
+                                        <input type="password" placeholder="••••••••" class="form-input">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>New Password</label>
+                                        <input type="password" placeholder="••••••••" class="form-input">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Confirm New Password</label>
+                                        <input type="password" placeholder="••••••••" class="form-input">
+                                    </div>
+                                    <p class="password-hint">Must be at least 8 characters with one special symbol</p>
+                                    <button type="submit" class="btn-primary">Update Password</button>
+                                </form>
+                            </div>
+                        </section>
+
+                        <!-- Action Buttons -->
+                        <div class="profile-actions">
+                            <button class="btn-secondary">Discard Changes</button>
+                            <button class="btn-primary">Save Profile</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="page-footer-inline">
+                <span>📄 ATS Resume Analyzer © 2024</span>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Help Center</a>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script src="profile.js"></script>
+</body>
+
+</html>

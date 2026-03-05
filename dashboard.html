@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ATS Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
+    <script src="config.js"></script>
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">B</span>
+                    <div class="logo-content">
+                        <span class="logo-title">ResumeFlow</span>
+                        <span class="logo-subtitle">ATS Analyzer</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item active">
+                    <span class="nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="history.html" class="nav-item">
+                    <span class="nav-icon">🕒</span>
+                    <span>History</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <span class="nav-icon">👤</span>
+                    <span>Profile</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <span class="nav-icon">⚙️</span>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Alex+Johnson&background=00D084&color=fff" alt="User"
+                        class="user-avatar">
+                    <div class="user-info">
+                        <div class="user-name">Alex Johnson</div>
+                        <div class="user-plan">Pro Plan</div>
+                    </div>
+                    <button class="user-menu-btn">⋮</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="Search previous analyses...">
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn notification-btn">
+                        <span>🔔</span>
+                        <span class="badge">3</span>
+                    </button>
+                    <button class="btn-upgrade">Upgrade Plan</button>
+                </div>
+            </header>
+
+            <div class="content-body">
+                <div class="welcome-section">
+                    <h1>Welcome back, Alex</h1>
+                    <p>Ready to optimize your next application? Upload your resume below.</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon green">📄</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Total Scans</div>
+                            <div class="stat-value">24</div>
+                            <div class="stat-change positive">+12% vs last month</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green-light">🎯</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Avg. ATS Score</div>
+                            <div class="stat-value">82%</div>
+                            <div class="stat-change positive">+5% improvement</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon pink">📈</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Top Industry</div>
+                            <div class="stat-value">Software Eng.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Section -->
+                <div class="upload-section">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">☁️</div>
+                        <h3>Upload your resume</h3>
+                        <p>Drag and drop your file here, or click the button below to browse your computer. Supports PDF
+                            and DOCX.</p>
+                        <input type="file" id="fileInput" accept=".pdf,.docx" hidden>
+                        <button class="btn-upload" onclick="document.getElementById('fileInput').click()">
+                            <span>➕</span> Select File
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="activity-section">
+                    <div class="section-header">
+                        <h2>Recent Activity</h2>
+                        <a href="history.html" class="link-primary">View All History</a>
+                    </div>
+
+                    <div class="activity-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>FILE NAME</th>
+                                    <th>DATE SCANNED</th>
+                                    <th>STATUS</th>
+                                    <th>ATS SCORE</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activityTableBody">
+                                <tr>
+                                    <td>
+                                        <div class="file-cell">
+                                            <span class="file-icon">📄</span>
+                                            <span>Software_Engineer_Resume_V2.pdf</span>
+                                        </div>
+                                    </td>
+                                    <td>Oct 24, 2023</td>
+                                    <td><span class="status-badge completed">Completed</span></td>
+                                    <td>
+                                        <div class="score-cell">
+                                            <div class="score-bar">
+                                                <div class="score-fill" style="width: 88%"></div>
+                                            </div>
+                                            <span class="score-value">88%</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <button class="action-btn"
+                                            onclick="viewAnalysis('Software_Engineer_Resume_V2.pdf')">⋮</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

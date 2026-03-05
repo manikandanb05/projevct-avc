@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATS Analyzer - Sign Up</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="logo-header">
+            <div class="logo">
+                <span class="logo-icon">◆</span>
+                <span class="logo-text">ATS Resume Analyzer</span>
+            </div>
+            <a href="#" class="support-link">Support</a>
+        </div>
+
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Join ATS Analyzer</h1>
+                <p>Start optimizing your resume for applicant tracking systems today.</p>
+            </div>
+
+            <form id="signupForm" class="auth-form">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="fullName" placeholder="John Doe" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupEmail">Email Address</label>
+                    <div class="input-wrapper">
+                        <input type="email" id="signupEmail" placeholder="name@company.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="signupPassword" placeholder="Min. 8 characters" required
+                            minlength="8">
+                        <button type="button" class="toggle-password"
+                            onclick="togglePasswordSignup('signupPassword')">👁️</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="confirmPassword" placeholder="Repeat your password" required>
+                        <button type="button" class="toggle-password"
+                            onclick="togglePasswordSignup('confirmPassword')">👁️</button>
+                    </div>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="agreeTerms" required>
+                        <span>By creating an account, I agree to the <a href="#" class="link-primary">Terms of
+                                Service</a> and <a href="#" class="link-primary">Privacy Policy</a>.</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-primary">Create Account</button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Already have an account? <a href="index.html" class="link-primary">Log in</a></p>
+            </div>
+        </div>
+
+        <footer class="page-footer">
+            <a href="#">Documentation</a>
+            <a href="#">API</a>
+            <a href="#">Contact</a>
+        </footer>
+
+        <div class="copyright">
+            © 2024 ATS Resume Analyzer. All rights reserved.
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+
+</html>
